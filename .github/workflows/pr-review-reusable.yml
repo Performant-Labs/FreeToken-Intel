@@ -279,9 +279,9 @@ jobs:
           if isinstance(proj, dict):
               warn('project key(s)', proj.keys(), KNOWN_PROJECT)
 
-          model    = pa.get('model', 'openai/glm-5.3')
+          model    = pa.get('model', 'openai/glm-5.4')
           hs_model = pa.get('high_stakes_model', model)
-          # Fallback: glm-5.3-flash on the same z.ai GLM Coding Plan endpoint and key, so a glm-5.3 timeout or
+          # Fallback: glm-5.3-flash on the same z.ai GLM Coding Plan endpoint and key, so a glm-5.4 timeout or
           # HTTP 429 never spends DeepSeek money (playbook#978). It was '' (no fallback) here.
           fb       = pa.get('fallback_model', 'openai/glm-5.3-flash')
           # Only emit a fallback if it's set and differs from the primary.
@@ -578,7 +578,7 @@ jobs:
       # `uses:` line is right.
       #
       # ⛔ D3 (#421) — the MODEL pin is a separate decision and is NOT Dependabot's
-      # to move: stay on glm-5.3 (z.ai coding endpoint, owner decision 2026-11, playbook#977/#978;
+      # to move: stay on glm-5.4 (z.ai coding endpoint, owner decision 2026-11, playbook#977/#978;
       # glm-5.3-flash on the same endpoint is the fallback). Rolling the action forward must not roll
       # the model forward with it.
       - name: PR-Agent review (default)
@@ -589,7 +589,7 @@ jobs:
         continue-on-error: true
         uses: qodo-ai/pr-agent@e673a02076ce09a4726c3d0c3cc85780e59ca52b  # v0.50.0
         env:
-          # glm-5.3 on the z.ai GLM Coding Plan via the OpenAI-compatible coding endpoint (playbook#978).
+          # glm-5.4 on the z.ai GLM Coding Plan via the OpenAI-compatible coding endpoint (playbook#978).
           OPENAI.KEY: ${{ secrets.ZAI_API_KEY }}
           OPENAI.API_BASE: https://api.z.ai/api/coding/paas/v4
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -599,7 +599,7 @@ jobs:
           # cap (MAX_OUTPUT_TOKENS), as in playbook#920; v0.50.0 reads MAX_MODEL_TOKENS as a context clamp.
           CONFIG.MAX_MODEL_TOKENS: ${{ steps.cfg.outputs.max_tokens }}
           CONFIG.MAX_OUTPUT_TOKENS: ${{ steps.cfg.outputs.output_tokens }}
-          # Per model call; PR-Agent's default 120 s times glm-5.3 out.
+          # Per model call; PR-Agent's default 120 s times glm-5.4 out.
           CONFIG.AI_TIMEOUT: "600"
           # Appends "Agent run details" (the model that answered, "(fallback)" when the fallback did) to each comment.
           CONFIG.OUTPUT_RUN_DETAILS: "true"
@@ -622,7 +622,7 @@ jobs:
         continue-on-error: true
         uses: qodo-ai/pr-agent@e673a02076ce09a4726c3d0c3cc85780e59ca52b  # v0.50.0
         env:
-          # glm-5.3 on the z.ai GLM Coding Plan via the OpenAI-compatible coding endpoint (playbook#978).
+          # glm-5.4 on the z.ai GLM Coding Plan via the OpenAI-compatible coding endpoint (playbook#978).
           OPENAI.KEY: ${{ secrets.ZAI_API_KEY }}
           OPENAI.API_BASE: https://api.z.ai/api/coding/paas/v4
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -633,7 +633,7 @@ jobs:
           # cap (MAX_OUTPUT_TOKENS), as in playbook#920; v0.50.0 reads MAX_MODEL_TOKENS as a context clamp.
           CONFIG.MAX_MODEL_TOKENS: ${{ steps.cfg.outputs.max_tokens }}
           CONFIG.MAX_OUTPUT_TOKENS: ${{ steps.cfg.outputs.output_tokens }}
-          # Per model call; PR-Agent's default 120 s times glm-5.3 out.
+          # Per model call; PR-Agent's default 120 s times glm-5.4 out.
           CONFIG.AI_TIMEOUT: "600"
           # Appends "Agent run details" (the model that answered, "(fallback)" when the fallback did) to each comment.
           CONFIG.OUTPUT_RUN_DETAILS: "true"

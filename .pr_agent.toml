@@ -4,7 +4,7 @@
 # Docs: https://qodo-merge-docs.qodo.ai/usage-guide/configuration_options/
 
 [config]
-model = "openai/glm-5.3"
+model = "openai/glm-5.4"
 fallback_models = ["openai/glm-5.3-flash"]
 verbosity_level = 1
 max_description_tokens = 1500
