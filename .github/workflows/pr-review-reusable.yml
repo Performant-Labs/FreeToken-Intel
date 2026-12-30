@@ -279,7 +279,7 @@ jobs:
           if isinstance(proj, dict):
               warn('project key(s)', proj.keys(), KNOWN_PROJECT)
 
-          model    = pa.get('model', 'openai/glm-5.3')
+          model    = pa.get('model', 'openai/glm-5.4')
           hs_model = pa.get('high_stakes_model', model)
           # Fallback: glm-5.3-flash on the same z.ai GLM Coding Plan endpoint and key, so a glm-5.3 timeout or
           # HTTP 429 never spends DeepSeek money (playbook#978). It was '' (no fallback) here.

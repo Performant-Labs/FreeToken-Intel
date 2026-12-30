@@ -13,7 +13,7 @@ project:
   # for the CI score banner anyway.
 
 pr_agent:
-  model: "openai/glm-5.3"  # z.ai GLM Coding Plan (ZAI_API_KEY); was deepseek/deepseek-v4-pro
+  model: "openai/glm-5.4"  # z.ai GLM Coding Plan (ZAI_API_KEY)
   max_tokens: 131072
   output_tokens: 64000
   high_stakes_label: "high-stakes"
